@@ -1,10 +1,7 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
 import { CAppOverview_Change } from 'Protobufs/steam/steammessages_appoverview';
 import {
   CMsgAchievementChange,
   CMsgCloudPendingRemoteOperations,
-  CMsgGenerateSystemReportReply,
   CMsgMonitorInfo,
   CMsgNetworkDevicesData,
   CMsgSystemManagerSettings,
@@ -16,50 +13,39 @@ import { CGameRecording_AudioSessionsChanged_Notification } from 'Protobufs/stea
 import { ProtobufClass } from 'shared/protobuf';
 import { steambrew } from './steambrew';
 
-export const CAppOverview_Change_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CAppOverview_Change"') === true,
-) as ProtobufClass<CAppOverview_Change>;
+function findProtobuf<T>(name: string): ProtobufClass<T> {
+  return steambrew.findModuleExport((value: unknown) => {
+    if (typeof value !== 'function') return false;
 
-export const CMsgCloudPendingRemoteOperations_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CMsgCloudPendingRemoteOperations"') === true,
-) as ProtobufClass<CMsgCloudPendingRemoteOperations>;
+    const protobuf = value as { deserializeBinary?: unknown; prototype?: { getClassName?(): string } };
 
-export const CMsgAchievementChange_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CMsgAchievementChange"') === true,
-) as ProtobufClass<CMsgAchievementChange>;
+    return typeof protobuf.deserializeBinary === 'function' && protobuf.prototype?.getClassName?.() === name;
+  }) as ProtobufClass<T>;
+}
 
-export const CGameRecording_AudioSessionsChanged_Notification_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CGameRecording_AudioSessionsChanged_Notification"') === true,
-) as ProtobufClass<CGameRecording_AudioSessionsChanged_Notification>;
+export const CAppOverview_Change_Protobuf = findProtobuf<CAppOverview_Change>('CAppOverview_Change');
 
-export const CMsgClientSettings_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CMsgClientSettings"') === true,
-) as ProtobufClass<CMsgClientSettings>;
+export const CMsgCloudPendingRemoteOperations_Protobuf = findProtobuf<CMsgCloudPendingRemoteOperations>(
+  'CMsgCloudPendingRemoteOperations',
+);
 
-export const CGameNetworkingUI_ConnectionState_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CGameNetworkingUI_ConnectionState"') === true,
-) as ProtobufClass<CGameNetworkingUI_ConnectionState>;
+export const CMsgAchievementChange_Protobuf = findProtobuf<CMsgAchievementChange>('CMsgAchievementChange');
 
-export const CMsgNetworkDevicesData_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CMsgNetworkDevicesData"') === true,
-) as ProtobufClass<CMsgNetworkDevicesData>;
+export const CGameRecording_AudioSessionsChanged_Notification_Protobuf =
+  findProtobuf<CGameRecording_AudioSessionsChanged_Notification>('CGameRecording_AudioSessionsChanged_Notification');
 
-export const CGameNetworkingUI_AppSummary_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CGameNetworkingUI_AppSummary"') === true,
-) as ProtobufClass<CGameNetworkingUI_AppSummary>;
+export const CMsgClientSettings_Protobuf = findProtobuf<CMsgClientSettings>('CMsgClientSettings');
 
-export const CMsgSystemUpdateState_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CMsgSystemUpdateState"') === true,
-) as ProtobufClass<CMsgSystemUpdateState>;
+export const CGameNetworkingUI_ConnectionState_Protobuf = findProtobuf<CGameNetworkingUI_ConnectionState>(
+  'CGameNetworkingUI_ConnectionState',
+);
 
-export const CMsgSystemManagerSettings_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CMsgSystemManagerSettings"') === true,
-) as ProtobufClass<CMsgSystemManagerSettings>;
+export const CMsgNetworkDevicesData_Protobuf = findProtobuf<CMsgNetworkDevicesData>('CMsgNetworkDevicesData');
 
-export const CMsgGenerateSystemReportReply_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CMsgGenerateSystemReportReply"') === true,
-) as ProtobufClass<CMsgGenerateSystemReportReply>;
+export const CGameNetworkingUI_AppSummary_Protobuf = findProtobuf<CGameNetworkingUI_AppSummary>('CGameNetworkingUI_AppSummary');
 
-export const CMsgMonitorInfo_Protobuf = steambrew.findModuleExport(
-  (e) => e.toString().includes('return"CMsgMonitorInfo"') === true,
-) as ProtobufClass<CMsgMonitorInfo>;
+export const CMsgSystemUpdateState_Protobuf = findProtobuf<CMsgSystemUpdateState>('CMsgSystemUpdateState');
+
+export const CMsgSystemManagerSettings_Protobuf = findProtobuf<CMsgSystemManagerSettings>('CMsgSystemManagerSettings');
+
+export const CMsgMonitorInfo_Protobuf = findProtobuf<CMsgMonitorInfo>('CMsgMonitorInfo');

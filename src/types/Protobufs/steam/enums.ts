@@ -700,6 +700,8 @@ export enum ExternalSaleEventType {
   Region = 3,
   Theme = 4,
   Franchise = 5,
+  LockedPublisher = 6,
+  LockedFranchise = 7,
 }
 
 export enum EnhancedMarketAppearanceStatus {
@@ -871,7 +873,8 @@ export enum ContentReportReason {
   Miscategorized = 67,
   BypassingProfanityFilter = 68,
   BulkDeletion = 69,
-  MAX = 70,
+  Malware = 70,
+  MAX = 71,
 }
 
 export enum ResolutionAutomation {

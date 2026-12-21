@@ -23,8 +23,6 @@ export interface CSteamOSManagerState {
 
   factory_reset_state?: CMsgFactoryResetState;
 
-  is_cec_available?: boolean;
-
   is_charge_limit_available?: boolean;
 
   is_desktop_default_login_mode?: boolean;
@@ -62,6 +60,8 @@ export interface CSteamOSManagerState {
   is_wifi_driver_reload_available?: boolean;
 
   is_wifi_force_wpa_supplicant_supported?: boolean;
+
+  is_wifi_power_management_available?: boolean;
 
   manual_gpu_clock_max?: number;
 

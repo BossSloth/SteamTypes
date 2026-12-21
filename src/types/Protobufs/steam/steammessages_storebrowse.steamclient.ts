@@ -1,7 +1,13 @@
 import { CStorePageFilter } from './contenthubs';
-import { SteamDeckCompatibilityCategory, SteamOSCompatibilityCategory } from './enums';
+import {
+  DLCHighlightReason,
+  SteamDeckCompatibilityCategory,
+  SteamDeckCompatibilityResultDisplayType,
+  SteamOSCompatibilityCategory,
+  SteamOSCompatibilityResultDisplayType,
+} from './enums';
 import { ContentDescriptorID, InteractiveElement } from './enums_productinfo';
-import { RatingAgency, RatingDescriptorImage } from './steammessages_appratings_types';
+import { AgencyRating, RatingAgency, RatingDescriptorImage } from './steammessages_appratings_types';
 import { CSeasonPass } from './steammessages_seasonpass_types';
 import { SteamAward } from './steammessages_steamawards_types';
 
@@ -238,6 +244,8 @@ export interface StoreItem_Categories {
 }
 
 export interface StoreItem_Reviews {
+  counts_all_purchases?: boolean;
+
   summary_filtered?: StoreItem_Reviews_StoreReviewSummary;
 
   summary_language_specific?: StoreItem_Reviews_StoreReviewSummary;
@@ -259,6 +267,10 @@ export interface StoreItem_BasicInfo {
   capsule_headline?: string;
 
   developers?: StoreItem_BasicInfo_CreatorHomeLink[];
+
+  featured_creator_home_clan_account_ids?: number[];
+
+  first_franchise_clan_account_id?: number;
 
   franchises?: StoreItem_BasicInfo_CreatorHomeLink[];
 
@@ -398,6 +410,8 @@ export interface StoreItem_PurchaseOption {
 
   bundleid?: number;
 
+  combined_discount_pct?: number;
+
   discount_pct?: number;
 
   final_price_in_cents?: number;
@@ -486,6 +500,10 @@ export interface StoreItem_Screenshots {
 }
 
 export interface StoreItem_Screenshots_Screenshot {
+  alt_text?: string;
+
+  category?: ScreenshotCategory;
+
   filename?: string;
 
   ordinal?: number;
@@ -522,9 +540,13 @@ export interface StoreItem_Trailers_Trailer {
 
   screenshot_medium?: string;
 
+  screenshot_small?: string;
+
   trailer_base_id?: number;
 
   trailer_category?: TrailerCategory;
+
+  trailer_id?: number;
 
   trailer_name?: string;
 
@@ -591,6 +613,8 @@ export interface StoreItem_ExtraDetails {
 
   controller_wizard_complete?: boolean;
 
+  dlc_for_purchase?: StoreItem_ExtraDetails_DLCForPurchase;
+
   drm_activation_limit?: string;
 
   drm_third_party_type?: string;
@@ -601,15 +625,25 @@ export interface StoreItem_ExtraDetails {
 
   eula?: StoreItem_ExtraDetails_Eula[];
 
+  event_spotlight?: StoreItem_ExtraDetails_EventSpotlight;
+
+  hardware_compatibility?: StoreItem_ExtraDetails_HardwareCompatibility;
+
+  has_community_hub?: boolean;
+
   interactive_elements?: InteractiveElement[];
 
   item_store_eligible?: boolean;
+
+  item_store_show_featured?: boolean;
 
   legal_notice_bbcode?: string;
 
   links_and_info?: StoreItem_ExtraDetails_LinksAndInfo;
 
   metacritic?: StoreItem_ExtraDetails_Metacritic;
+
+  music_album?: StoreItem_ExtraDetails_MusicAlbum;
 
   no_mouse_keyboard_support?: boolean;
 
@@ -622,6 +656,8 @@ export interface StoreItem_ExtraDetails {
   refund_checks_ea_playtime?: boolean;
 
   running_time_minutes?: number;
+
+  sale_pages?: StoreItem_ExtraDetails_SalePage[];
 
   season_pass?: CSeasonPass;
 
@@ -842,6 +878,98 @@ export interface StoreItem_ExtraDetails_Season {
   name?: string;
 }
 
+export interface StoreItem_ExtraDetails_EventSpotlight {
+  announcement_gid?: string;
+
+  clan_account_id?: number;
+
+  event_gid?: string;
+}
+
+export interface StoreItem_ExtraDetails_MusicAlbum {
+  artist?: string;
+
+  composer?: string;
+
+  label?: string;
+
+  other_credits?: string;
+
+  tracks?: StoreItem_ExtraDetails_MusicAlbum_Track[];
+}
+
+export interface StoreItem_ExtraDetails_MusicAlbum_Track {
+  disc_number?: number;
+
+  duration_seconds?: number;
+
+  name?: string;
+
+  other_name?: string;
+
+  track_number?: number;
+}
+
+export interface StoreItem_ExtraDetails_SalePage {
+  clan_account_id?: number;
+
+  event_gid?: string;
+}
+
+export interface StoreItem_ExtraDetails_HardwareCompatibility {
+  steam_deck_blog_url?: string;
+
+  steam_deck_tests?: StoreItem_ExtraDetails_HardwareCompatibility_TestResult[];
+
+  steam_frame_tests?: StoreItem_ExtraDetails_HardwareCompatibility_TestResult[];
+
+  steam_machine_tests?: StoreItem_ExtraDetails_HardwareCompatibility_TestResult[];
+
+  steam_os_tests?: StoreItem_ExtraDetails_HardwareCompatibility_SteamOSTestResult[];
+}
+
+export interface StoreItem_ExtraDetails_HardwareCompatibility_TestResult {
+  display_type?: SteamDeckCompatibilityResultDisplayType;
+
+  loc_token?: string;
+}
+
+export interface StoreItem_ExtraDetails_HardwareCompatibility_SteamOSTestResult {
+  display_type?: SteamOSCompatibilityResultDisplayType;
+
+  loc_token?: string;
+}
+
+export interface StoreItem_ExtraDetails_DLCForPurchase {
+  dependencies?: StoreItem_ExtraDetails_DLCForPurchase_Dependency[];
+
+  dlc?: StoreItem_ExtraDetails_DLCForPurchase_DLC[];
+
+  dlc_count?: number;
+
+  formatted_total_price?: string;
+
+  packageid?: number;
+}
+
+export interface StoreItem_ExtraDetails_DLCForPurchase_DLC {
+  appid?: number;
+
+  content_descriptorids?: ContentDescriptorID[];
+
+  highlight_reason?: DLCHighlightReason;
+
+  packageid?: number;
+}
+
+export interface StoreItem_ExtraDetails_DLCForPurchase_Dependency {
+  appid?: number;
+
+  packageid?: number;
+
+  required?: boolean;
+}
+
 export enum StoreItem_ExtraDetails_VideoExtrasNote {
   Purchase = 0,
   Rental = 1,
@@ -874,6 +1002,8 @@ export enum StoreItem_PurchaseNote_PurchaseNoteType {
 
 export interface StoreGameRating {
   agency?: RatingAgency;
+
+  agency_rating?: AgencyRating;
 
   banned?: boolean;
 
@@ -918,6 +1048,8 @@ export interface StoreBrowseFilterFailure {
   filter_failure?: EStoreBrowseFilterFailure;
 
   ignored?: boolean;
+
+  ignored_creator?: boolean;
 
   nonpreferred_product_early_access?: boolean;
 
@@ -1111,6 +1243,8 @@ export interface CHardwarePackageDetails {
 
   max_quantity_per_purchase?: number;
 
+  new_reservations_disabled?: boolean;
+
   not_allowed_to_reserved_because_already_owned?: boolean;
 
   notificaton_token?: string;
@@ -1185,6 +1319,14 @@ export enum UserReviewScore {
   Positive = 7,
   VeryPositive = 8,
   OverwhelminglyPositive = 9,
+}
+
+export enum ScreenshotCategory {
+  Invalid = 0,
+  Gameplay = 1,
+  GameMenu = 2,
+  Cinematic = 3,
+  ConceptArt = 4,
 }
 
 export enum TrailerCategory {

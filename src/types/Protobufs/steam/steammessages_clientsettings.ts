@@ -129,6 +129,16 @@ export interface CMsgClientSettings {
 
   /**
    * @Options
+   * Setting store: k_ClientSettingStore_ConfigStore_Install
+   * Setting name: system\AccountHasLoggedIn
+   * Setting pre-login: true
+   * Default: false
+   * Setting description: True once any account has logged in on this install; never cleared
+   */
+  account_has_logged_in?: boolean;
+
+  /**
+   * @Options
    * Setting store: k_ClientSettingStore_ConfigStore_UserLocal
    * Setting name: system\AchievementNotificationSound
    * Default: true
@@ -623,6 +633,12 @@ export interface CMsgClientSettings {
    * Setting store: k_ClientSettingStore_CustomFunc
    */
   enable_shader_precache?: boolean;
+
+  /**
+   * @Options
+   * Setting store: k_ClientSettingStore_CustomFunc
+   */
+  enable_steamrtarm64_client?: boolean;
 
   /**
    * @Options
@@ -1410,6 +1426,14 @@ export interface CMsgClientSettings {
 
   /**
    * @Options
+   * Setting store: k_ClientSettingStore_ConfigStore_Install
+   * Setting name: streaming_v2\WifiAPPlanChannelOverride
+   * Default: ""
+   */
+  remote_play_wifi_ap_plan_channel_override?: string;
+
+  /**
+   * @Options
    * Setting store: k_ClientSettingStore_ConfigStore_UserLocal
    * Setting name: streaming_v2/WifiAPShowAdvanced
    * Default: false
@@ -2034,6 +2058,14 @@ export interface CMsgClientSettings {
    * Setting store: k_ClientSettingStore_CustomFunc
    */
   voice_speaker_output_gain?: number;
+
+  /**
+   * @Options
+   * Setting store: k_ClientSettingStore_ConfigStore_UserLocal
+   * Setting name: VR/LaunchProgramsHidden
+   * Default: ""
+   */
+  vr_launch_programs_hidden?: string;
 
   /**
    * @Options

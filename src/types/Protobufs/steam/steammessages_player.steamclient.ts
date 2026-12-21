@@ -118,6 +118,8 @@ export interface CPlayer_GetMutualFriendsForIncomingInvites_Response {
 export interface CPlayer_GetOwnedGames_Request {
   appids_filter?: number[];
 
+  include_all_free_games?: boolean;
+
   include_appinfo?: boolean;
 
   include_extended_appinfo?: boolean;
@@ -1170,6 +1172,86 @@ export interface CPlayer_RecordDisconnectedPlaytime_Request_PlayHistory {
 }
 
 export interface CPlayer_RecordDisconnectedPlaytime_Response {}
+
+export interface CPlayer_GetMiniprofileData_Request {
+  appid?: number;
+
+  language?: string;
+
+  steamid?: string;
+}
+
+export interface CPlayer_GetMiniprofileData_Response {
+  animated_avatar?: ProfileItem;
+
+  avatar_frame?: ProfileItem;
+
+  avatar_hash?: string;
+
+  favorite_badge?: CPlayer_GetMiniprofileData_Response_FavoriteBadge;
+
+  golden_profile_appid?: number;
+
+  in_game?: CPlayer_GetMiniprofileData_Response_InGame;
+
+  level?: number;
+
+  mini_profile_background?: ProfileItem;
+
+  nickname?: string;
+
+  persona_name?: string;
+
+  playtime?: CPlayer_GetMiniprofileData_Response_Playtime;
+}
+
+export interface CPlayer_GetMiniprofileData_Response_FavoriteBadge {
+  appid?: number;
+
+  badgeid?: number;
+
+  border_color?: number;
+
+  completion_time?: number;
+
+  game_name?: string;
+
+  icon?: string;
+
+  level?: number;
+
+  name?: string;
+
+  xp?: number;
+}
+
+export interface CPlayer_GetMiniprofileData_Response_Playtime {
+  playtime_2weeks?: number;
+
+  playtime_forever?: number;
+}
+
+export interface CPlayer_GetMiniprofileData_Response_RichPresenceKey {
+  key?: string;
+
+  value?: string;
+}
+
+export interface CPlayer_GetMiniprofileData_Response_InGame {
+  appid?: number;
+
+  device_name?: string;
+
+  gaming_device_type?: number;
+
+  is_non_steam?: boolean;
+
+  name?: string;
+
+  os_type?: number;
+
+  rich_presence?: CPlayer_GetMiniprofileData_Response_RichPresenceKey[];
+}
 
 export interface CPlayer_LastPlayedTimes_Notification {
   games?: CPlayer_GetLastPlayedTimes_Response_Game[];

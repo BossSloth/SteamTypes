@@ -510,6 +510,8 @@ export interface UserSystemInformation {
 
   screen_height?: number;
 
+  screen_refresh_rate?: number;
+
   screen_width?: number;
 
   system_ram?: number;
