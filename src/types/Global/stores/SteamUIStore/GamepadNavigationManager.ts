@@ -163,6 +163,8 @@ export interface FocusNavigationContext {
 
   BIsGamepadInputSuppressed(): unknown;
 
+  BIsLastActiveNavTreeInWindow(e: unknown): boolean;
+
   BIsVR(): unknown;
 
   BlurNavTree(e: unknown): void;
@@ -240,6 +242,8 @@ export interface FocusNavigationContext {
   m_LastActiveFocusNavTree: undefined;
 
   m_LastActiveNavTree: undefined;
+
+  m_mapLastActiveNavTreesByWindow: WeakMap<object, unknown>;
 
   m_NavTreeActivatedOrReactivatedCallbacks: Callbacks;
 
@@ -343,7 +347,7 @@ export interface StandardGamepadInputSource extends BaseGamepadInputSource {
 
   HandleSystemKeyEvents(e: unknown): void;
 
-  Init(V: unknown): unknown;
+  Init(V: unknown): { Unregister: () => void };
 
   OnControllerListChanged(e: unknown): void;
 
@@ -357,7 +361,7 @@ export interface StandardGamepadInputSource extends BaseGamepadInputSource {
 }
 
 export interface MouseGamepadInputSource extends BaseGamepadInputSource {
-  Init(V: unknown): unknown;
+  Init(V: unknown): { Unregister: () => void };
 
   OnMouseDown(e: unknown): void;
 
@@ -384,7 +388,7 @@ export interface MouseGamepadInputSource extends BaseGamepadInputSource {
 }
 
 export interface TouchGamepadInputSource extends BaseGamepadInputSource {
-  Init(V: unknown): unknown;
+  Init(V: unknown): { Unregister: () => void };
 
   OnTouchEnd(e: unknown): void;
 

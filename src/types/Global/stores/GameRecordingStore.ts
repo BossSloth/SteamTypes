@@ -104,7 +104,7 @@ export interface GameRecordingStore {
   OnClipCreated(notification: Parameters<GameRecordingRequestHandler['RegisterForNotifyClipCreated']>[0] extends (notification: infer N) => void ? N : never): number;
 
   // oxfmt-ignore
-  OnExportProgress(notification: Parameters<GameRecordingRequestHandler['RegisterForNotifyExportProgress']>[0] extends (notification: infer N) => void ? N : never): number;
+  OnExportProgress(notification: Parameters<GameRecordingRequestHandler['RegisterForNotifyExportProgress']>[0] extends (notification: infer N) => void ? N : never): 1 | 8;
 
   // oxfmt-ignore
   OnLowDiskSpace(notification: Parameters<GameRecordingRequestHandler['RegisterForNotifyLowDiskSpace']>[0] extends (notification: infer N) => void ? N : never): number;
@@ -112,7 +112,7 @@ export interface GameRecordingStore {
   // oxfmt-ignore
   OnRecordingSessionChanged(notification: Parameters<GameRecordingRequestHandler['RegisterForNotifyRecordingSessionChanged']>[0] extends (notification: infer N) => void ? N : never): number;
 
-  OnStateChanged(): unknown;
+  OnStateChanged(): number;
 
   // oxfmt-ignore
   OnTimelineChanged(notification: Parameters<GameRecordingRequestHandler['RegisterForNotifyTimelineChanged']>[0] extends (notification: infer N) => void ? N : never): number;

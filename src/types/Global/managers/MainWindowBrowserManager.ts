@@ -15,6 +15,8 @@ export interface MainWindowBrowserManager {
    */
   BIsWaitingForHistoryCallback(): boolean;
 
+  GetConnectionError(): unknown;
+
   /**
    * Gets the last active tab name
    * @returns The name of the last active tab
@@ -45,6 +47,9 @@ export interface MainWindowBrowserManager {
    * Is registered to {@link BrowserViewPopup.on}('history-changed')
    */
   OnHistoryChanged(...args: Parameters<BrowserViewEventMap['history-changed']>): void;
+
+  /** @native */
+  OnLoadError(): unknown;
 
   /**
    * Called when a new tab is requested
@@ -118,11 +123,6 @@ export interface MainWindowBrowserManager {
   DisplayURL: string;
 
   /**
-   * The error code from the last load error, if any
-   */
-  LoadErrorCode: number | null | undefined;
-
-  /**
    * The description of the last load error, if any
    */
   LoadErrorDescription?: string | null;
@@ -181,10 +181,7 @@ export interface MainWindowBrowserManager {
    */
   m_lastLocation: Location;
 
-  /**
-   * Internal error code storage
-   */
-  m_loadErrorCode: number | null | undefined;
+  m_loadError: undefined;
 
   /**
    * Internal error description storage

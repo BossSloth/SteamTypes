@@ -284,7 +284,7 @@ export interface Connection {
 
   Reconnect(): Promise<unknown>;
 
-  SendSerializedMessage(e: unknown): 2 | 1;
+  SendSerializedMessage(e: unknown): 1 | 2;
 
   StartReconnect(): Promise<void>;
 

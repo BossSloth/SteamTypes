@@ -148,7 +148,7 @@ export interface SteamAudioPlaybackObj {
 
   m_RepeatCount: number;
 
-  m_Source: undefined;
+  m_Source?: undefined;
 
   m_TimesPlayed: number;
 

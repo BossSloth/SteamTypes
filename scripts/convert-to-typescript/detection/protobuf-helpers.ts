@@ -15,16 +15,16 @@ export function isProtobufClass(value: unknown): boolean {
 
 /**
  * Extracts class name from getClassName method.
- * Assumes format: return "ClassName";
+ * Steam emits class names in quoted strings or template literals.
  * This works for Steam's auto-generated protobuf classes.
  */
 export function getProtobufClassName(value: Function): string | null {
   const proto = value.prototype as Record<string, unknown>;
   const func = proto.getClassName as Function | undefined;
   if (typeof func !== 'function') return null;
-  const match = func.toString().match(/return\s*["']([^"']+)["']/);
+  const match = func.toString().match(/\breturn\s*(["'`])([\w.$]+)\1/);
 
-  return match?.[1] ?? null;
+  return match?.[2] ?? null;
 }
 
 export function findProtobufClassInObject(obj: Record<string, unknown>): { className: string; propertyKey: string } | null {

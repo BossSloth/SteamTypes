@@ -1,5 +1,3 @@
-import { Unregisterable } from './shared';
-
 export interface Internal {
   /**
    * @native
@@ -21,11 +19,6 @@ export interface Internal {
 
   /** @native */
   IsDebuggingEnabled(): unknown;
-
-  /**
-   * @native
-   */
-  RegisterForStyleChanges(callback: (param0: unknown) => void): Unregisterable;
 
   /**
    * @native

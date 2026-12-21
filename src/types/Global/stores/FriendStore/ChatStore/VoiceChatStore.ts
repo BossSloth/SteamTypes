@@ -19,11 +19,19 @@ export interface VoiceChatStore {
 
   BackOffAndRetryInitiateVoiceChat(): void;
 
+  BeginMicTestPlayback(): void;
+
+  BeginMicTestRecording(): void;
+
   BHasSampleRateTooHighInBrowser(): boolean;
 
   BInitiatedOneOnOneChat(e: unknown): unknown;
 
   BIsAccountFullyConnectedToActiveVoiceChat(e: unknown): boolean;
+
+  BMicTestCanStartPlayback(): unknown;
+
+  BMicTestCanStartRecording(): unknown;
 
   BNoMicAvailableForSession(): boolean;
 
@@ -38,6 +46,8 @@ export interface VoiceChatStore {
   BShouldUseEchoCancellation(): Promise<boolean>;
 
   BSupportsDataChannels(): boolean;
+
+  CancelMicTestRecording(): void;
 
   /**
    * @native
@@ -63,7 +73,9 @@ export interface VoiceChatStore {
 
   DispatchSetVoiceChatActive(e: unknown): void;
 
-  EndLocalMicTest(): void;
+  EndMicTestPlayback(): void;
+
+  EndMicTestRecording(): void;
 
   EndVoiceChatInternal(e: unknown): void;
 
@@ -96,6 +108,10 @@ export interface VoiceChatStore {
   GetLocalAccountID(): unknown;
 
   GetLocalHMDPose(): unknown;
+
+  GetMicTestPlaybackState(): unknown;
+
+  GetMicTestRecordingState(): unknown;
 
   GetNextVoiceChatPositionIndex(): unknown;
 
@@ -179,8 +195,6 @@ export interface VoiceChatStore {
 
   InitiateFriendChat(e: unknown): void;
 
-  InitiateLocalMicTest(): void;
-
   InitiateOneOnOneVoiceChat(e: unknown): void;
 
   InitiateRoomChat(e: unknown, t: unknown): void;
@@ -194,8 +208,6 @@ export interface VoiceChatStore {
   IsAttemptingInitialConnection(): unknown;
 
   IsAttemptingReconnect(): unknown;
-
-  IsLocalMicTestActive(): unknown;
 
   IsMicMuted(): unknown;
 
@@ -532,10 +544,6 @@ export interface VoiceChatStore {
 
   m_bForceReconnectingStatus: boolean;
 
-  m_bLocalMicEchoStateBeforeMicTest: boolean;
-
-  m_bLocalMicTestActive: boolean;
-
   m_bMicMuted: boolean;
 
   m_bOutputMuted: boolean;
@@ -583,6 +591,8 @@ export interface VoiceChatStore {
   m_MicInputGainNode: undefined;
 
   m_MicNoiseGate: undefined;
+
+  m_micTestState: MicTestState;
 
   m_MicVolumeMeter: undefined;
 
@@ -728,4 +738,76 @@ export interface VoiceCallState {
 export enum EState {
   EState0 = 0,
   EState1 = 1,
+}
+
+export interface MicTestState {
+  BeginMicTestPlayback(e: unknown, t: unknown): void;
+
+  BeginMicTestRecording(): void;
+
+  BMicTestCanStartPlayback(): boolean;
+
+  BMicTestCanStartRecording(): boolean;
+
+  CancelMicTestRecording(): void;
+
+  DiscardMicTestRecording(): void;
+
+  EndMicTestPlayback(): void;
+
+  EndMicTestRecording(): void;
+
+  GetMicTestPlaybackState(): unknown;
+
+  GetMicTestRecordingState(): unknown;
+
+  m_fnEndVoiceChat(): unknown;
+
+  m_fnGetVoiceCallState(): unknown;
+
+  m_fnInitiateVoiceChat(): unknown;
+
+  RecordStream(t: unknown): void;
+
+  /** @native */
+  SetMicTestRecordingState(): unknown;
+
+  m_elMicTestAudio: null;
+
+  /**
+   * This value is an enum
+   * @currentValue 0
+   */
+  m_eMicTestPlaybackState: MicTestPlaybackState;
+
+  /**
+   * This value is an enum
+   * @currentValue 0
+   */
+  m_eMicTestRecordingState: MicTestRecordingState;
+
+  m_micTestRecorder: null;
+
+  m_nMicTestRecorderTimeout: undefined;
+
+  m_rgMicTestBlobs: unknown[];
+
+  m_strMicTestRecorderMIMEType: null;
+
+  m_strMicTestURL: null;
+}
+
+export enum MicTestPlaybackState {
+  Off,
+  PlayConnecting,
+  PlayStarting,
+  Playing,
+}
+
+export enum MicTestRecordingState {
+  Off,
+  RecordStarting,
+  Recording,
+  RecordStopping,
+  Ready,
 }

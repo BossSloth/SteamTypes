@@ -135,6 +135,8 @@ export interface MapRichPresenceLoc {
 
   GetTokenList(language: string): Map<string, string> | undefined;
 
+  GetTokenLists(): unknown[];
+
   /** Localizes a token with optional parameter substitution */
   Localize(token: string, params?: Record<string, string>): string;
 

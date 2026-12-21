@@ -8,6 +8,8 @@ export interface UrlStore {
    */
   BuildAppPointsShopURL(appId: number): string;
 
+  BuildCachedAchievementIconURL(e: unknown, t: unknown): string;
+
   BuildCachedLibraryAssetURL(folder: string, file: string, cacheBust?: number): string;
 
   BuildCachedStoreAssetURL(folder: string, file: string, cacheBust?: number): string;

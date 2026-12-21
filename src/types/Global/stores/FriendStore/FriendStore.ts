@@ -7,8 +7,6 @@ import { GamingDeviceType } from 'types/SteamClient/System';
 import { ChatStore } from './ChatStore/ChatStore'; // oxlint-disable-line import/no-cycle
 
 export interface FriendStore {
-  BShouldCachePlayer(e: unknown): unknown;
-
   FetchOwnedGames(e: unknown): Promise<unknown>;
 
   GetCountFriendsInGame(e: unknown): unknown;
@@ -25,17 +23,17 @@ export interface FriendStore {
 
   Init(e: unknown, t: unknown): Promise<void>;
 
-  InitPlayerCache(): Promise<void>;
+  InitOwnedGamesCache(): unknown;
 
   IsLibraryAccessDenied(e: unknown): boolean;
 
+  LoadCachedFriendData(): Promise<void>;
+
   LoadPersonaState(e: unknown): Promise<unknown>;
 
-  OnConnectedToSteam(): void;
-
-  OnPersonaStateChanged(e: unknown): void;
-
   RefreshOwnedGames(e: unknown): void;
+
+  RetryFailedOwnedGames(): void;
 
   allFriends: SteamFriend[];
 
@@ -43,19 +41,13 @@ export interface FriendStore {
 
   favoriteFriends: SteamFriend[];
 
-  k_strPlayerCacheKey: string;
-
   m_CMInterface: ConnectionManager;
 
   m_FriendsUIFriendStore: FriendsUIFriendStore;
 
   m_mapOwnedGamesCacheErrors: ObservableMap<unknown, unknown>;
 
-  m_mapPlayerCache: ObservableMap<unknown, unknown>;
-
   m_ownedGamesCache: OwnedGamesCache;
-
-  m_Storage: object;
 }
 
 export interface SteamFriend {
@@ -235,7 +227,7 @@ export interface FriendsUIFriendStore {
   /**
    * @param playerType 1=self, 2=friend, 3=other
    */
-  AddPlayerToCache(accountId: number, playerType: 1 | 2 | 3, loadImmediately?: boolean): SteamFriend;
+  AddPlayerToCache(accountId: number): SteamFriend;
 
   /** Adjusts persona state based on idle time (300s->away, 7200s->snooze) */
   AdjustPersonaStateForIdleTime(personaState: number): number;
@@ -252,6 +244,8 @@ export interface FriendsUIFriendStore {
   BIsOfflineMode(): boolean;
 
   BlockPlayer(friend: SteamFriend, unignore?: boolean): Promise<number>;
+
+  CloseFriendChat(e: unknown): void;
 
   EnsureApprovedNonFriendMapReady(): void;
 
@@ -295,6 +289,8 @@ export interface FriendsUIFriendStore {
   GetUserDoNotDisturb(): boolean;
 
   Init(cmInterface: ConnectionManager): Promise<void>;
+
+  InitFromCachedFriendData(e: unknown): void;
 
   /** Sets idle callbacks: 300s->away, 7200s->snooze */
   InitializeIdleTracking(): void;
@@ -535,15 +531,21 @@ export interface OwnedGamesCache {
    */
   m_fetch(): unknown;
 
+  m_fnIsKeyNeeded(e: unknown): unknown;
+
   m_onUpdate(e: unknown, t: unknown): void;
 
   OnUpdate(e: unknown, t: unknown): void;
 
   RefreshItem(e: unknown): void;
 
+  RetryFailedItem(e: unknown): void;
+
   SaveTableOfContents(): unknown;
 
   ScheduleSave(): void;
+
+  m_bTableOfContentsLoaded: boolean;
 
   m_dataMap: ObservableMap<number, DataMap>;
 
@@ -630,6 +632,8 @@ export interface Persona {
   HasStateFlag(e: unknown): boolean;
 
   Reset(): void;
+
+  SetCachedNameAndAvatar(e: unknown, t: unknown): void;
 
   UpdateFromMessage(e: unknown, t: unknown): void;
 
@@ -854,9 +858,9 @@ export interface FriendGroupStore {
 
   categorized_friend_set: Set<unknown>;
 
-  default_groups: (ExpandedChatGroup | Default_groups)[];
+  default_groups: (ExpandedChatGroup | ChatGroupBase)[];
 
-  friend_groups: (ExpandedChatGroup | Default_groups | MapGameGroups)[];
+  friend_groups: (ExpandedChatGroup | ChatGroupBase | MapGameGroups)[];
 
   game_groups: MapGameGroups[];
 
@@ -880,7 +884,7 @@ export interface FriendGroupStore {
 
   m_groupIngameFriends: ExpandedChatGroup;
 
-  m_groupOfflineFriends: Default_groups;
+  m_groupOfflineFriends: ChatGroupBase;
 
   m_groupOutgoingInvites: ExpandedChatGroup;
 
@@ -999,6 +1003,8 @@ export interface Params {
   reviver(e: unknown, t: unknown): unknown;
 
   nFailureRetryIntervalMS: number;
+
+  nMaxFailureRetryIntervalMS: number;
 
   nMaxLifetimeMS: number;
 
@@ -1211,7 +1217,6 @@ export interface ChatGroupBase {
 }
 
 // TODO: If we rename this to anything else we get a `Maximum call stack size exceeded` error. I need to fix this.
-export interface Default_groups extends ChatGroupBase {}
 
 export interface GroupDisplayPrefs {
   GetUserGroupCollapsed(e: unknown): boolean;

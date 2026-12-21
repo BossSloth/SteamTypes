@@ -20,6 +20,12 @@ export interface AppDetailsStore {
   BAchievementIsHiddenAndAchieved(appId: number, achievementName: string): boolean;
 
   /**
+   * Checks whether {@link GetHeroImage} returns a non-empty hero URL.
+   * This does not check whether the image loads.
+   */
+  BHasHeroImage(appOverview: SteamAppOverview): boolean;
+
+  /**
    * Checks if the application has a market presence
    *
    * Which indicates whether the application has community market available.
@@ -161,108 +167,23 @@ export interface AppDetailsStore {
     libraryHeader: string,
   ];
 
-  GetHeroBlurImages(appOverview: SteamAppOverview): ReturnType<AppDetailsStore['GetHeroBlurImagesForAppId']>;
-
   /**
-   * Gets the hero blur images for a specific application.
-   *
-   * @param appId The ID of the application.
-   * @param localCacheVersion The version of the local cache gotten from {@link SteamAppOverview.local_cache_version}. This will be used in the first two relative paths.
-   * @param storeAssetTime The time of the store asset gotten from {@link SteamAppOverview.rt_store_asset_mtime}. This will be used in the last absolute URL.
-   * @returns An array of paths to hero blur images or an empty array if not found or not loaded yet.
-   *
-   * The first two are relative paths that can be appended to https://steamloopback.host
-   * The last one is an absolute URL to shared.steamstatic.com
-   */
-  GetHeroBlurImagesForAppId(
-    appId: number,
-    localCacheVersion?: number,
-    storeAssetTime?: number,
-  ): [
-    /**
-     * This is a relative path that can be appended to https://steamloopback.host
-     * @example "/assets/427520/library_hero_blur.jpg?c=${localCacheVersion}"
-     */
-    relativeLibraryHeroBlur: string,
-    /**
-     * This is a relative path that can be appended to https://steamloopback.host
-     * @example "/assets/427520_library_hero_blur.jpg?c=${localCacheVersion}"
-     */
-    legacyHeroBlur: string,
-    /**
-     * This is an absolute URL to shared.steamstatic.com
-     * @example "https://shared.steamstatic.com/store_item_assets/steam/apps/427520/library_hero_blur.jpg?t=${storeAssetTime}"
-     */
-    libraryHeroBlur: string,
-  ];
-
-  /**
-   * Gets the hero images for a specific application.
+   * Gets the hero image and its blurred variant. The first custom hero URL takes
+   * precedence and has no blur URL. Otherwise both URLs come from the app's library assets.
    *
    * @param appOverview The application overview.
-   * @returns An object containing the hero images or an empty object if not found or not loaded yet.
-   *
-   * The first two are relative paths that can be appended to https://steamloopback.host
-   * The last one is an absolute URL to shared.steamstatic.com
+   * @param allowFallback Defaults to true. Passing false adds `nofallback` to the library hero URL,
+   * but does not change the custom hero URL or blur URL.
+   * @returns Both keys are always present. Their values are undefined if no custom hero exists
+   * and the app details or library assets aren't loaded.
    */
-  GetHeroImages(appOverview: SteamAppOverview): {
-    rgHeroImages: [
-      /**
-       * This is a relative path that can be appended to https://steamloopback.host
-       * @example "/assets/427520/library_hero.jpg?c=${localCacheVersion}"
-       */
-      relativeLibraryHero: string,
-      /**
-       * This is a relative path that can be appended to https://steamloopback.host
-       * @example "/assets/427520_library_hero.jpg?c=${localCacheVersion}"
-       */
-      legacyHero: string,
-      /**
-       * This is an absolute URL to shared.steamstatic.com
-       * @example "https://shared.steamstatic.com/store_item_assets/steam/apps/427520/library_hero.jpg?t=${storeAssetTime}"
-       */
-      libraryHero: string,
-    ];
-
-    bHasHeroImage: boolean;
-
-    appid: number;
-  };
-
-  /**
-   * Gets the hero images for a specific application.
-   *
-   * @param appId The ID of the application.
-   * @param localCacheVersion The version of the local cache gotten from {@link SteamAppOverview.local_cache_version}. This will be used in the first two relative paths.
-   * @param storeAssetTime The time of the store asset gotten from {@link SteamAppOverview.rt_store_asset_mtime}. This will be used in the last absolute URL.
-   * @returns An object containing the hero images or an empty object if not found or not loaded yet.
-   *
-   * The first two are relative paths that can be appended to https://steamloopback.host
-   * The last one is an absolute URL to shared.steamstatic.com
-   */
-  GetHeroImagesForAppId(
-    appId: number,
-    localCacheVersion?: number,
-    storeAssetTime?: number,
+  GetHeroImage(
+    appOverview: SteamAppOverview,
+    allowFallback?: boolean,
   ): {
-    rgHeroImages: [
-      /**
-       * This is a relative path that can be appended to https://steamloopback.host
-       * @example "/assets/427520/library_hero.jpg?c=${localCacheVersion}"
-       */
-      relativeLibraryHero: string,
-      /**
-       * This is a relative path that can be appended to https://steamloopback.host
-       * @example "/assets/427520_library_hero.jpg?c=${localCacheVersion}"
-       */
-      legacyHero: string,
-      /**
-       * This is an absolute URL to shared.steamstatic.com
-       * @example "https://shared.steamstatic.com/store_item_assets/steam/apps/427520/library_hero.jpg?t=${storeAssetTime}"
-       */
-      libraryHero: string,
-    ];
-    bHasHeroImage: boolean;
+    strHeroURL: string | undefined;
+
+    strHeroBlurURL: string | undefined;
   };
 
   /**
@@ -739,9 +660,9 @@ export interface AppLibraryAssets {
 
   strHeaderImage_2x?: string;
 
-  strHeroBlurImage?: string;
+  strHeroBlurURL?: string;
 
-  strHeroImage: string;
+  strHeroURL?: string;
 
   strLogoImage?: string;
 
@@ -766,7 +687,7 @@ export interface LegacyLibraryAssets {
 
   strHeaderImage: string;
 
-  strHeroImage: string;
+  strHeroURL?: string;
 }
 
 export interface ToolLibraryAssets {

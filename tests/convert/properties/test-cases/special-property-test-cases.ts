@@ -13,7 +13,7 @@ class ProtoBuf1 {
   }
 
   getClassName() {
-    return "CClientNotificationData";
+    return `CClientNotificationData`;
   }
 }
 

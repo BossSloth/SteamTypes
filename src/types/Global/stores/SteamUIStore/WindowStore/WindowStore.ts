@@ -652,6 +652,8 @@ export interface VirtualKeyboardManager {
 
   CreateVirtualKeyboardRef(e: unknown): object | unknown;
 
+  DeferKeypressUntil(e: unknown): void;
+
   DispatchKeypress(e: unknown): void;
 
   GetDeadKeyPending(): unknown;
@@ -667,6 +669,8 @@ export interface VirtualKeyboardManager {
   Init(): void;
 
   InitKeyboardLocation(e: unknown, t: unknown, r: unknown): void;
+
+  QueueKeypressSend(e: unknown, t: unknown): void;
 
   RemoveVirtualKeyboardOwner(e: unknown): void;
 
@@ -737,6 +741,8 @@ export interface VirtualKeyboardManager {
 
   m_ChatRadialMenuParams: null;
 
+  m_cPendingKeypresses: number;
+
   m_currentVirtualKeyboardRef: CurrentVirtualKeyboardRef | null;
 
   m_fnDisposeVRKeyboardReaction: null;
@@ -760,6 +766,10 @@ export interface VirtualKeyboardManager {
   m_OnTextEntered: Callbacks<(event: unknown) => void>;
 
   m_ownerWindow?: undefined;
+
+  m_promiseKeypressQueue: Promise<unknown>;
+
+  m_promiseKeypressReady: null;
 
   m_strDeadKeyCombined: null;
 

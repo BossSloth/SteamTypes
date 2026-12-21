@@ -276,6 +276,10 @@
     '__millennium_plugin_console_binding__',
     '__zod_globalConfig',
     '__zod_globalRegistry',
+    '__millennium_registry',
+    'MILLENNIUM_LOCALE_OVERRIDES',
+    'MILLENNIUM_PLUGIN_DEPENDENCIES',
+    'MILLENNIUM_PLUGIN_LOCALES',
   ];
 
   const unwantedWindowProperties = [

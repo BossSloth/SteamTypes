@@ -2,6 +2,8 @@ import { User } from '../SteamClient';
 import { ConnectionManager } from './managers/ConnectionManager';
 
 export interface App {
+  BAppInfoPending(): boolean;
+
   BFinishedInitBeforeLogin(): unknown;
 
   BHardwareSurveyPending(): CurrentUser['bHWSurveyPending'];
@@ -120,6 +122,8 @@ export interface CloudStorage {
 }
 
 export interface CurrentUser {
+  bAppInfoPending: boolean;
+
   bHWSurveyPending: boolean;
 
   bIsLimited: boolean;

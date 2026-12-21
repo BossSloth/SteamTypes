@@ -64,28 +64,18 @@ export interface AppAchievementProgressCache {
  * An parsed object from the achievement progress cache file `achievement_progress.json`
  */
 export interface AchievementProgress {
-  mapCache: ObservableMap<number, AchievementCache>;
+  mapCache: ObservableMap<number, AchievementCache | AchievementCacheBase | UngroupedAchievementCache>;
 
   nVersion: number;
 }
 
-export interface AchievementCache {
+export interface AchievementCache extends AchievementCacheBase {
   /**
    * Whether all achievements are unlocked
    */
   all_unlocked: boolean;
 
-  /**
-   * App ID
-   */
-  appid: number;
-
   base_game_total: number;
-
-  /**
-   * Cache time
-   */
-  cache_time: number;
 
   groups_completed_base: number;
 
@@ -101,11 +91,6 @@ export interface AchievementCache {
   percentage: number;
 
   /**
-   * Total number of achievements
-   */
-  total: number;
-
-  /**
    * Number of achievements unlocked
    */
   unlocked: number;
@@ -114,4 +99,39 @@ export interface AchievementCache {
    * Whether the achievements have been vetted
    */
   vetted?: boolean;
+}
+
+/**
+ * @compareOriginalName MapCache2
+ */
+export interface AchievementCacheBase {
+  /**
+   * App ID
+   */
+  appid: number;
+
+  /**
+   * Cache time
+   */
+  cache_time: number;
+
+  /**
+   * Total number of achievements
+   */
+  total: number;
+}
+
+/**
+ * An achievement progress cache entry without achievement group progress.
+ *
+ * @compareOriginalName MapCache3
+ */
+export interface UngroupedAchievementCache extends AchievementCacheBase {
+  all_unlocked: boolean;
+
+  percentage: number;
+
+  unlocked: number;
+
+  vetted: boolean;
 }

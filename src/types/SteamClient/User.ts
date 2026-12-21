@@ -150,6 +150,9 @@ export interface User {
    */
   SignOutAndRestart(): void;
 
+  /** @native */
+  SkipWaitingForAppInfo(): unknown;
+
   StartLogin(): void;
 
   // is param0 offline mode?

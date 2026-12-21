@@ -88,6 +88,9 @@ export interface Input {
 
   ModalKeyboardDismissed(): void;
 
+  /** @native */
+  OpenControllerGuideButtonSettings(): unknown;
+
   /**
    * @params unknown
    */
@@ -140,6 +143,9 @@ export interface Input {
   RegisterForControllerConfigInfoMessages(
     callback: (controllerConfigInfoMessages: ControllerConfigInfoMessageList[] | ControllerConfigInfoMessageQuery[]) => void,
   ): Unregisterable;
+
+  /** @native */
+  RegisterForControllerGuideButtonAccessChanges(): unknown;
 
   /**
    * Registers a callback function to be invoked when controller input messages are received.

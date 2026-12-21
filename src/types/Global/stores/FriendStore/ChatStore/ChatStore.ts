@@ -1008,8 +1008,6 @@ export interface ChatRoomListBase {
 
   SetupAppCustomServerMsg(e: unknown): Promise<string>;
 
-  ToggleVoiceChat(): void;
-
   TrimLogsIfPossible(): void;
 
   UnloadActiveChatState(): void;
@@ -1175,6 +1173,8 @@ export interface ChatRoomList extends ChatRoomListBase {
 
   StartVoiceChat(): void;
 
+  ToggleVoiceChat(): void;
+
   UpdateChatState(e: unknown): void;
 
   UpdateMessageReactionReactors(e: unknown, t: unknown, r: unknown, n: unknown): void;
@@ -1290,15 +1290,25 @@ export interface Members_to_highlight {
 }
 
 export interface RgFriendChats extends ChatRoomListBase {
+  BIsSenderSuspicious(e: unknown): unknown;
+
   ClearFriendIsTypingState(): void;
 
+  DismissSuspicion(e: unknown): void;
+
   GetShowNonFriendWarning(): unknown;
+
+  LoadSharedChatGroup(): void;
 
   OnFriendTypingNotification(): void;
 
   PlayFriendMessageSound(): void;
 
+  SetPartnerSuspicious(e: unknown): void;
+
   SetShowNonFriendWarning(e: unknown): void;
+
+  ToggleVoiceChat(): boolean;
 
   ViewerNeedsApproval(e: unknown): void;
 
@@ -1312,11 +1322,19 @@ export interface RgFriendChats extends ChatRoomListBase {
 
   m_bNeedsNonFriendWarning: boolean;
 
+  m_bPartnerSuspicious: boolean;
+
+  m_bRequestedSharedChatGroup: boolean;
+
   m_iClearFriendIsTypingInterval?: undefined;
 
   m_tsLastSentTypingNotification?: undefined;
 
+  m_ulNonFriendSharedChatGroupID?: never;
+
   m_unAccountIDFriend: number;
+
+  nonfriend_shared_chat_group_id?: never;
 }
 
 export interface Settings {

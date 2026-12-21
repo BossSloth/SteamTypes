@@ -201,14 +201,14 @@ export interface CClientNotificationScreenshotNotificationTarget {
   strTest: string;
 }
 
-export interface CClientNotificationCloudSyncFailureNotificationTarget {
+interface SoundNotificationTarget<T> {
   fnTest(): unknown;
 
   fnTray(e: unknown, t: unknown): void;
 
   eFeature: Feature;
 
-  proto: ProtobufClass<NotificationTypes.CClientNotificationCloudSyncFailure>;
+  proto: ProtobufClass<T>;
 
   showToast: boolean;
 
@@ -217,21 +217,9 @@ export interface CClientNotificationCloudSyncFailureNotificationTarget {
   strTest: string;
 }
 
-export interface CClientNotificationCloudSyncConflictNotificationTarget {
-  fnTest(): unknown;
+export interface CClientNotificationCloudSyncFailureNotificationTarget extends SoundNotificationTarget<NotificationTypes.CClientNotificationCloudSyncFailure> {}
 
-  fnTray(e: unknown, t: unknown): void;
-
-  eFeature: Feature;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationCloudSyncConflict>;
-
-  showToast: boolean;
-
-  sound: number;
-
-  strTest: string;
-}
+export interface CClientNotificationCloudSyncConflictNotificationTarget extends SoundNotificationTarget<NotificationTypes.CClientNotificationCloudSyncConflict> {}
 
 export interface CClientNotificationIncomingVoiceChatNotificationTarget {
   fnTest(): unknown;
@@ -282,30 +270,16 @@ export interface NotificationTarget {
   strTest: string;
 }
 
-export interface CClientNotificationHardwareSurveyPendingNotificationTarget {
-  fnTest(): unknown;
+export interface CClientNotificationHardwareSurveyPendingNotificationTarget extends SoundNotificationTarget<NotificationTypes.CClientNotificationHardwareSurveyPending> {}
 
-  fnTray(e: unknown, t: unknown): void;
-
-  eFeature: Feature;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationHardwareSurveyPending>;
-
-  showToast: boolean;
-
-  sound: number;
-
-  strTest: string;
-}
-
-export interface CClientNotificationLowDiskSpaceNotificationTarget {
+interface CriticalToastNotificationTarget<T> {
   bCritical: boolean;
 
   eFeature: Feature;
 
   fnTray: null;
 
-  proto: ProtobufClass<NotificationTypes.CClientNotificationLowDiskSpace>;
+  proto: ProtobufClass<T>;
 
   showToast: boolean;
 
@@ -314,21 +288,9 @@ export interface CClientNotificationLowDiskSpaceNotificationTarget {
   toastDurationMS: number;
 }
 
-export interface CClientNotificationBatteryTemperatureNotificationTarget {
-  bCritical: boolean;
+export interface CClientNotificationLowDiskSpaceNotificationTarget extends CriticalToastNotificationTarget<NotificationTypes.CClientNotificationLowDiskSpace> {}
 
-  eFeature: Feature;
-
-  fnTray: null;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationBatteryTemperature>;
-
-  showToast: boolean;
-
-  sound: number;
-
-  toastDurationMS: number;
-}
+export interface CClientNotificationBatteryTemperatureNotificationTarget extends CriticalToastNotificationTarget<NotificationTypes.CClientNotificationBatteryTemperature> {}
 
 export interface CClientNotificationDockUnsupportedFirmwareNotificationTarget {
   fnShowModal(): void;
@@ -366,7 +328,7 @@ export interface CClientNotificationCannotReadControllerGuideButtonNotificationT
   toastDurationMS: number;
 }
 
-export interface CClientNotificationFriendInGameNotificationTarget {
+interface FriendStatusNotificationTarget<T> {
   fnShowInTray(_e: unknown): unknown;
 
   fnTest(): unknown;
@@ -381,48 +343,32 @@ export interface CClientNotificationFriendInGameNotificationTarget {
 
   nRemoveFromTraySec: number;
 
-  proto: ProtobufClass<NotificationTypes.CClientNotificationFriendInGame>;
+  proto: ProtobufClass<T>;
 
   sound: number;
 
   strTest: string;
 }
 
-export interface CClientNotificationOverlaySplashScreenNotificationTarget {
+export interface CClientNotificationFriendInGameNotificationTarget extends FriendStatusNotificationTarget<NotificationTypes.CClientNotificationFriendInGame> {}
+
+interface StandaloneToastNotificationTarget<T> {
   displayToastAlone: boolean;
 
   eFeature: Feature;
 
   fnTray: null;
 
-  proto: ProtobufClass<NotificationTypes.CClientNotificationOverlaySplashScreen>;
+  proto: ProtobufClass<T>;
 
   showToast: boolean;
 }
 
-export interface CClientNotificationBroadcastAvailableToWatchNotificationTarget {
-  displayToastAlone: boolean;
+export interface CClientNotificationOverlaySplashScreenNotificationTarget extends StandaloneToastNotificationTarget<NotificationTypes.CClientNotificationOverlaySplashScreen> {}
 
-  eFeature: Feature;
+export interface CClientNotificationBroadcastAvailableToWatchNotificationTarget extends StandaloneToastNotificationTarget<NotificationTypes.CClientNotificationBroadcastAvailableToWatch> {}
 
-  fnTray: null;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationBroadcastAvailableToWatch>;
-
-  showToast: boolean;
-}
-
-export interface CClientNotificationTimedTrialRemainingNotificationTarget {
-  displayToastAlone: boolean;
-
-  eFeature: Feature;
-
-  fnTray: null;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationTimedTrialRemaining>;
-
-  showToast: boolean;
-
+export interface CClientNotificationTimedTrialRemainingNotificationTarget extends StandaloneToastNotificationTarget<NotificationTypes.CClientNotificationTimedTrialRemaining> {
   sound: number;
 }
 
@@ -454,27 +400,7 @@ export interface CClientNotificationTimerExpiredNotificationTarget {
   strTest: string;
 }
 
-export interface CClientNotificationFriendOnlineNotificationTarget {
-  fnShowInTray(_e: unknown): unknown;
-
-  fnTest(): unknown;
-
-  fnTray(e: unknown, t: unknown): void;
-
-  playSound(lt: unknown, Mt: unknown): unknown;
-
-  showToast(e: unknown): boolean;
-
-  eFeature: Feature;
-
-  nRemoveFromTraySec: number;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationFriendOnline>;
-
-  sound: number;
-
-  strTest: string;
-}
+export interface CClientNotificationFriendOnlineNotificationTarget extends FriendStatusNotificationTarget<NotificationTypes.CClientNotificationFriendOnline> {}
 
 export interface CClientNotificationSteamInputActionSetChangedNotificationTarget {
   fnTest(): unknown;
@@ -506,21 +432,7 @@ export interface CClientNotificationRemoteClientConnectionNotificationTarget {
   strTest: string;
 }
 
-export interface CClientNotificationRemoteClientStartStreamNotificationTarget {
-  fnTest(): unknown;
-
-  fnTray(e: unknown, t: unknown): void;
-
-  eFeature: Feature;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationRemoteClientStartStream>;
-
-  showToast: boolean;
-
-  sound: number;
-
-  strTest: string;
-}
+export interface CClientNotificationRemoteClientStartStreamNotificationTarget extends SoundNotificationTarget<NotificationTypes.CClientNotificationRemoteClientStartStream> {}
 
 export interface CClientNotificationStreamingClientConnectionNotificationTarget {
   fnTest(): unknown;
@@ -538,22 +450,8 @@ export interface CClientNotificationStreamingClientConnectionNotificationTarget 
   strTest: string;
 }
 
-export interface CClientNotificationPlaytimeWarningNotificationTarget {
+export interface CClientNotificationPlaytimeWarningNotificationTarget extends CriticalToastNotificationTarget<NotificationTypes.CClientNotificationPlaytimeWarning> {
   fnTest(): unknown;
-
-  bCritical: boolean;
-
-  eFeature: Feature;
-
-  fnTray: null;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationPlaytimeWarning>;
-
-  showToast: boolean;
-
-  sound: number;
-
-  toastDurationMS: number;
 }
 
 export interface CClientNotificationAchievementNotificationTarget {
@@ -576,131 +474,41 @@ export interface CClientNotificationAchievementNotificationTarget {
   strTest: string;
 }
 
-export interface CClientNotificationGameRecordingErrorNotificationTarget {
+export interface CClientNotificationGameRecordingErrorNotificationTarget extends SoundNotificationTarget<NotificationTypes.CClientNotificationGameRecordingError> {
+  bEnableInReducedUI: boolean;
+}
+
+interface GameRecordingNotificationTarget<T> {
   fnTest(): unknown;
 
+  bEnableInReducedUI: boolean;
+
+  eFeature: Feature;
+
+  proto: ProtobufClass<T>;
+
+  showToast: boolean;
+
+  strTest: string;
+}
+
+export interface CClientNotificationGameRecordingStartNotificationTarget extends GameRecordingNotificationTarget<NotificationTypes.CClientNotificationGameRecordingStart> {}
+
+export interface CClientNotificationGameRecordingStopNotificationTarget extends GameRecordingNotificationTarget<NotificationTypes.CClientNotificationGameRecordingStop> {}
+
+export interface CClientNotificationGameRecordingUserMarkerAddedNotificationTarget extends GameRecordingNotificationTarget<NotificationTypes.CClientNotificationGameRecordingUserMarkerAdded> {
   fnTray(e: unknown, t: unknown): void;
-
-  bEnableInReducedUI: boolean;
-
-  eFeature: Feature;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationGameRecordingError>;
-
-  showToast: boolean;
-
-  sound: number;
-
-  strTest: string;
-}
-
-export interface CClientNotificationGameRecordingStartNotificationTarget {
-  fnTest(): unknown;
-
-  bEnableInReducedUI: boolean;
-
-  eFeature: Feature;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationGameRecordingStart>;
-
-  showToast: boolean;
-
-  strTest: string;
-}
-
-export interface CClientNotificationGameRecordingStopNotificationTarget {
-  fnTest(): unknown;
-
-  bEnableInReducedUI: boolean;
-
-  eFeature: Feature;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationGameRecordingStop>;
-
-  showToast: boolean;
-
-  strTest: string;
-}
-
-export interface CClientNotificationGameRecordingUserMarkerAddedNotificationTarget {
-  fnTest(): unknown;
-
-  fnTray(e: unknown, t: unknown): void;
-
-  bEnableInReducedUI: boolean;
-
-  eFeature: Feature;
 
   playSound: boolean;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationGameRecordingUserMarkerAdded>;
-
-  showToast: boolean;
-
-  strTest: string;
 }
 
-export interface CClientNotificationGameRecordingInstantClipNotificationTarget {
-  fnTest(): unknown;
+export interface CClientNotificationGameRecordingInstantClipNotificationTarget extends GameRecordingNotificationTarget<NotificationTypes.CClientNotificationGameRecordingInstantClip> {}
 
-  bEnableInReducedUI: boolean;
+export interface CClientNotificationLowBatteryNotificationTarget extends CriticalToastNotificationTarget<NotificationTypes.CClientNotificationLowBattery> {}
 
-  eFeature: Feature;
+export interface CClientNotificationHardwareUpdateAvailableNotificationTarget extends SoundNotificationTarget<NotificationTypes.CClientNotificationHardwareUpdateAvailable> {}
 
-  proto: ProtobufClass<NotificationTypes.CClientNotificationGameRecordingInstantClip>;
-
-  showToast: boolean;
-
-  strTest: string;
-}
-
-export interface CClientNotificationLowBatteryNotificationTarget {
-  bCritical: boolean;
-
-  eFeature: Feature;
-
-  fnTray: null;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationLowBattery>;
-
-  showToast: boolean;
-
-  sound: number;
-
-  toastDurationMS: number;
-}
-
-export interface CClientNotificationHardwareUpdateAvailableNotificationTarget {
-  fnTest(): unknown;
-
-  fnTray(e: unknown, t: unknown): void;
-
-  eFeature: Feature;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationHardwareUpdateAvailable>;
-
-  showToast: boolean;
-
-  sound: number;
-
-  strTest: string;
-}
-
-export interface CClientNotificationSystemUpdateNotificationTarget {
-  fnTest(): unknown;
-
-  fnTray(e: unknown, t: unknown): void;
-
-  eFeature: Feature;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationSystemUpdate>;
-
-  showToast: boolean;
-
-  sound: number;
-
-  strTest: string;
-}
+export interface CClientNotificationSystemUpdateNotificationTarget extends SoundNotificationTarget<NotificationTypes.CClientNotificationSystemUpdate> {}
 
 export interface CClientNotificationFriendMessageNotificationTarget {
   fnShowInTray(_e: unknown): unknown;
@@ -744,55 +552,29 @@ export interface CClientNotificationGroupChatMessageNotificationTarget {
   strTest: string;
 }
 
-export interface CClientNotificationControllerLowBatteryNotificationTarget {
+interface ControllerNotificationTarget<T> {
   playSound(): unknown;
 
   showToast(): unknown;
 
+  eFeature: Feature;
+
+  fnTray: null;
+
+  proto: ProtobufClass<T>;
+
+  sound: number;
+
+  toastDurationMS: number;
+}
+
+export interface CClientNotificationControllerLowBatteryNotificationTarget extends ControllerNotificationTarget<NotificationTypes.CClientNotificationControllerLowBattery> {
   bCritical: boolean;
-
-  eFeature: Feature;
-
-  fnTray: null;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationControllerLowBattery>;
-
-  sound: number;
-
-  toastDurationMS: number;
 }
 
-export interface CClientNotificationControllerConnectedNotificationTarget {
-  playSound(): unknown;
+export interface CClientNotificationControllerConnectedNotificationTarget extends ControllerNotificationTarget<NotificationTypes.CClientNotificationControllerConnected> {}
 
-  showToast(): unknown;
-
-  eFeature: Feature;
-
-  fnTray: null;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationControllerConnected>;
-
-  sound: number;
-
-  toastDurationMS: number;
-}
-
-export interface CClientNotificationControllerDisconnectedNotificationTarget {
-  playSound(): unknown;
-
-  showToast(): unknown;
-
-  eFeature: Feature;
-
-  fnTray: null;
-
-  proto: ProtobufClass<NotificationTypes.CClientNotificationControllerDisconnected>;
-
-  sound: number;
-
-  toastDurationMS: number;
-}
+export interface CClientNotificationControllerDisconnectedNotificationTarget extends ControllerNotificationTarget<NotificationTypes.CClientNotificationControllerDisconnected> {}
 
 export interface CClientNotificationLoggedInAsUserNotificationTarget {
   fnTest(): unknown;

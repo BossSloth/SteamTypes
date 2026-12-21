@@ -5,6 +5,9 @@ export interface Customization {
   GetDownloadedStartupMovies(param0: string): Promise<StartupMovie[]>;
 
   GetLocalStartupMovies(): Promise<StartupMovie[]>;
+
+  /** @native */
+  IsStartupMovieOverridePresent(): unknown;
 }
 
 export interface StartupMovie {

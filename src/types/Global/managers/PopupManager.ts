@@ -410,7 +410,13 @@ export interface RenderWhenReady {
    */
   OnLinkLoad(e: unknown): void;
 
+  Render(): void;
+
+  RenderWhenFontsReady(): void;
+
   SetTarget(e: unknown): void;
+
+  m_doc: Doc;
 
   m_fnRender?: never;
 
@@ -552,4 +558,8 @@ export enum EUIMode {
   Unknown = -1,
   GamePad = 4,
   Desktop = 7,
+}
+
+export interface Doc {
+  values?: never;
 }

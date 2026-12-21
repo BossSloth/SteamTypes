@@ -69,6 +69,9 @@ export interface AppStore {
 
   SetCustomSortAs(appid: number, sortAs?: string): Promise<boolean>;
 
+  /** @native */
+  SetStoreTagLocalization(): unknown;
+
   /**
    * @native
    */
@@ -80,6 +83,8 @@ export interface AppStore {
   allApps: SteamAppOverview[];
 
   m_bIsInitialized: boolean;
+
+  m_bStoreTagsFromServer: boolean;
 
   m_cloudStorage: CloudStorage;
 
@@ -332,6 +337,8 @@ export interface SteamAppOverview {
   gamepad_preferred: boolean;
 
   has_custom_sort_as?: boolean;
+
+  has_native_linux_binaries: boolean;
 
   header_filename?: string;
 

@@ -121,6 +121,8 @@ export interface NotificationStore {
 
   RemoveGroupFromTray(e: unknown): void;
 
+  RemoveHardwareSurveyNotification(): void;
+
   RemoveScreenshotNotification(e: unknown): void;
 
   RunDebugTestsWhenServicesReady(e: unknown): Promise<void>;

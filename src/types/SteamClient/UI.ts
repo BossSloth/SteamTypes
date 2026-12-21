@@ -24,7 +24,13 @@ export interface UI {
   NotifyAppInitialized(): void;
 
   /** @native */
+  NotifyLoginWindowShown(): unknown;
+
+  /** @native */
   NotifyMainWindowShown(): unknown;
+
+  /** @native */
+  NotifyStartupPainted(): unknown;
 
   RegisterDesiredSteamUIWindowsChanged(callback: () => void): Unregisterable;
 
