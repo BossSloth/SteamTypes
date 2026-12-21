@@ -1,3 +1,21 @@
+# [2.4.0](https://github.com/BossSloth/SteamTypes/compare/v2.3.0...v2.4.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* **compare:** add missing imports when reconciling interfaces ([ea3b16d](https://github.com/BossSloth/SteamTypes/commit/ea3b16d456865c35bfd380b543919da8b1613e60))
+
+
+### Features
+
+* **compare:** compare multiple interface roots per target file and render one combined diff ([de37f6d](https://github.com/BossSloth/SteamTypes/commit/de37f6dbf8d2eb1f0d74a8dcf2df3499d0b039b1))
+* **convert:** detect and resolve numeric-keyed records when all keys share a type ([670af62](https://github.com/BossSloth/SteamTypes/commit/670af6270e66ca71d7f64faf1e9df6c7065e77a0))
+* **runtime:** add GetSteamLocales helper ([126dbfb](https://github.com/BossSloth/SteamTypes/commit/126dbfb5e23d4f83aa83a87f63b18918978f4d98))
+* **types/runtime:** expose GetGameAchievements and GetUserAchievements getter functions and types ([152b60a](https://github.com/BossSloth/SteamTypes/commit/152b60af1541ade8db9cfda5ff043a08ea869e63))
+* **types:** Update Steam protobufs and fix module finding for steam vite rewrite ([4a10598](https://github.com/BossSloth/SteamTypes/commit/4a1059823a45e35f801afcab19a8da09a38bcd9c))
+* **types:** Updated all types for steam version 1794424036 (Nov  9 2026 22:38:03) ([fa6fca5](https://github.com/BossSloth/SteamTypes/commit/fa6fca5e2dca48c0471a6331c0bad7154a9d7252))
+* **types:** Updated all types for steam version 1797451042 (Dec 16 2026 16:39:07) ([a2c04c5](https://github.com/BossSloth/SteamTypes/commit/a2c04c5ae4a79fd2b19bcc0b30c17930517c5864))
+
 # [2.3.0](https://github.com/BossSloth/SteamTypes/compare/v2.2.0...v2.3.0) (2026-10-23)
 
 
