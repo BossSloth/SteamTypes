@@ -1,6 +1,7 @@
 import type { SourceFile } from 'ts-morph';
 import { renderDiff } from './output/diff-output';
 import { ComparisonPipeline, removeUnusedInterfaces } from './pipeline/ComparisonPipeline';
+import { reconcileImports } from './reconcile/reconcile-imports';
 import { ComparisonSession } from './session/ComparisonSession';
 
 export interface InterfaceComparison {
@@ -13,7 +14,7 @@ export interface InterfaceComparison {
 /**
  * Main function to compare and correct interfaces between two source files.
  * Runs each comparison in order against the same target file with a fresh session, then removes
- * interfaces that became unreferenced (keeping every comparison root) and renders one combined diff.
+ * unreferenced interfaces, adds missing imports, and renders one combined diff.
  * @param targetSourceFile The source file containing interfaces to be edited
  * @param comparisons The comparisons to run, in order
  * @param filePath The file path for labeling the diff
@@ -32,6 +33,7 @@ export async function compareAndCorrectAllInterfaces(
   }
 
   removeUnusedInterfaces(targetSourceFile, new Set(comparisons.map((comparison) => comparison.interfaceName)));
+  reconcileImports(targetSourceFile, comparisons.map((comparison) => comparison.sourceFile));
 
   return renderDiff(targetSourceFile, originalSourceText, filePath);
 }

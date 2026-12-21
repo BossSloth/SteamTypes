@@ -34,6 +34,33 @@ export interface UserService {
 +}"
 `;
 
+exports[`Comparator Return Types > return type adds missing import 1`] = `
+"===================================================================
+--- a/target.ts
++++ b/target.ts
+@@ -1,3 +1,5 @@
++import { ObservableMap } from 'mobx';
++
+export interface InviteStore {
+-  GetInvites(): unknown;
++  GetInvites(): Promise<ObservableMap<string, unknown>>;
+}"
+`;
+
+exports[`Comparator Return Types > return type keeps default and aliased import bindings 1`] = `
+"===================================================================
+--- a/target.ts
++++ b/target.ts
+@@ -1,3 +1,6 @@
++import Long from 'long';
++import type { ObservableMap as ReactiveMap } from 'mobx';
++
+export interface Foo {
+-  bar(): unknown;
++  bar(): ReactiveMap<string, Long>;
+}"
+`;
+
 exports[`Comparator Return Types > return type mismatch source array 1`] = `
 "===================================================================
 --- a/target.ts

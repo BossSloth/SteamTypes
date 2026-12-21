@@ -37,7 +37,8 @@ exports[`Comparator Generic Renames > generic type parameter changes - renamed 1
 --- a/target.ts
 +++ b/target.ts
 @@ -1,25 +1,37 @@
-import { ObservableMap } from 'mobx';
+-import { ObservableMap } from 'mobx';
++import { ObservableMap, ObservableSet } from 'mobx';
 
 export interface DataStore {
 -  cache: Set<string>;
@@ -239,7 +240,8 @@ exports[`Comparator Generics > generic type parameter changes 1`] = `
 --- a/target.ts
 +++ b/target.ts
 @@ -1,25 +1,37 @@
-import { ObservableMap } from 'mobx';
+-import { ObservableMap } from 'mobx';
++import { ObservableMap, ObservableSet } from 'mobx';
 
 export interface DataStore {
 -  cache: Set<string>;

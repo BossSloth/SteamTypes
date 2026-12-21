@@ -37,6 +37,21 @@ export interface Container {
 }"
 `;
 
+exports[`Comparator Collections > new observable map property extends existing import 1`] = `
+"===================================================================
+--- a/target.ts
++++ b/target.ts
+@@ -1,5 +1,7 @@
+-import { ObservableSet } from 'mobx';
++import { ObservableSet, ObservableMap } from 'mobx';
+
+export interface InviteStore {
+  inviteIds: ObservableSet<string>;
++
++  m_mapLatestVoiceChannelInvite: ObservableMap<unknown, unknown>;
+}"
+`;
+
 exports[`Comparator Collections > observable map 1`] = `
 "===================================================================
 --- a/target.ts

@@ -51,6 +51,37 @@ export const returnTypesCases: Record<string, ComparatorTest> = {
       }
     `,
   },
+  'return type adds missing import': {
+    interfaceName: 'InviteStore',
+    target: dedent /* ts */ `
+      export interface InviteStore {
+        GetInvites(): unknown;
+      }
+    `,
+    source: dedent /* ts */ `
+      import { ObservableMap, ObservableSet } from 'mobx';
+
+      export interface InviteStore {
+        GetInvites(): Promise<ObservableMap<string, unknown>>;
+      }
+    `,
+  },
+  'return type keeps default and aliased import bindings': {
+    interfaceName: 'Foo',
+    target: dedent /* ts */ `
+      export interface Foo {
+        bar(): unknown;
+      }
+    `,
+    source: dedent /* ts */ `
+      import Long from 'long';
+      import type { ObservableMap as ReactiveMap } from 'mobx';
+
+      export interface Foo {
+        bar(): ReactiveMap<string, Long>;
+      }
+    `,
+  },
   'return type mismatch source array': {
     interfaceName: 'Foo',
     target: dedent /* ts */ `

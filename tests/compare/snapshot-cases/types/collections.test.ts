@@ -2,6 +2,25 @@ import dedent from 'dedent';
 import { ComparatorTest, createTest } from '../shared';
 
 export const collectionCases: Record<string, ComparatorTest> = {
+  'new observable map property extends existing import': {
+    interfaceName: 'InviteStore',
+    target: dedent /* ts */ `
+      import { ObservableSet } from 'mobx';
+
+      export interface InviteStore {
+        inviteIds: ObservableSet<string>;
+      }
+    `,
+    source: dedent /* ts */ `
+      import { ObservableMap, ObservableSet } from 'mobx';
+
+      export interface InviteStore {
+        inviteIds: ObservableSet<string>;
+
+        m_mapLatestVoiceChannelInvite: ObservableMap<unknown, unknown>;
+      }
+    `,
+  },
   'observable map': {
     interfaceName: 'Container',
     target: dedent /* ts */ `
