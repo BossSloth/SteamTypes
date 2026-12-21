@@ -19,3 +19,15 @@ export const GetGameAchievements = steambrew.findModuleExport(
 export const GetUserAchievements = steambrew.findModuleExport(
   (e) => typeof e === 'function' && e.toString?.()?.includes('Error from GetUserAchievements') === true,
 ) as (transport: ServiceTransport, appid: number, steamid64: string) => Promise<UserAchievements>;
+
+export const GetSteamLocales = steambrew.findModuleExport((value: unknown) => {
+  if (typeof value !== 'function') return false;
+
+  const source = value.toString();
+
+  return source.includes('.languages.map(') && source.includes('.strISOCode');
+}) as () => string[];
+
+export function GetIntlSteamLocale(): string {
+  return new Intl.DateTimeFormat(GetSteamLocales()).resolvedOptions().locale;
+}
